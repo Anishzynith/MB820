@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MB-820 Complete Developer Certification Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#0b0c0e;--ink2:#3a3d45;--ink3:#7a7f8e;
+  --paper:#f7f5f0;--paper2:#edeae3;--paper3:#e3e0d8;
+  --line:#d0cdc5;--line2:#b8b4ac;
+  --m1:#c0392b;--m1l:#fdf0ef;--m1b:#f5c6c2;
+  --m2:#e67e22;--m2l:#fef5ec;--m2b:#fad5aa;
+  --m3:#2980b9;--m3l:#eef5fb;--m3b:#aed3ed;
+  --m4:#27ae60;--m4l:#edfaf3;--m4b:#a8e6c3;
+  --m5:#8e44ad;--m5l:#f5eefa;--m5b:#d7b8f0;
+  --m6:#16a085;--m6l:#eafaf7;--m6b:#a2d9ce;
+  --hi:#c0392b;--me:#e67e22;--lo:#27ae60;
+  --focus:#2980b9;
+  --radius:6px;--radius2:10px;--radius3:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Space Grotesk',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:15px;}
+
+/* ── TOP STRIP ── */
+.top-strip{background:var(--ink);color:#f7f5f0;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ts-left{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;}
+.ts-right{display:flex;gap:16px;}
+.ts-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 12px;font-size:11px;letter-spacing:.5px;}
+.ts-pill.hot{background:rgba(192,57,43,.4);border-color:rgba(192,57,43,.6);}
+
+/* ── HERO ── */
+.hero{padding:3.5rem 2rem 2.5rem;max-width:1100px;margin:0 auto;}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;}
+.eyebrow-line{width:32px;height:2px;background:var(--m1);}
+.eyebrow-text{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--m1);}
+.hero h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700;line-height:1.08;letter-spacing:-1px;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:var(--m1);}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.hero-desc{max-width:520px;color:var(--ink2);font-size:0.95rem;line-height:1.7;}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;}
+.hstat{text-align:right;}
+.hstat .n{font-size:2.2rem;font-weight:700;line-height:1;color:var(--ink);}
+.hstat .l{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-top:2px;}
+
+/* ── MODULE WEIGHT BAR ── */
+.weight-section{background:var(--ink);padding:2rem;margin:0;}
+.ws-inner{max-width:1100px;margin:0 auto;}
+.ws-title{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(247,245,240,.5);margin-bottom:1.2rem;}
+.weight-bar{display:flex;height:44px;border-radius:var(--radius2);overflow:hidden;gap:2px;}
+.wb-seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;transition:opacity .2s;cursor:default;position:relative;}
+.wb-seg:hover{opacity:.85;}
+.wb-seg .wl{writing-mode:horizontal-tb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;}
+.wb-s1{background:#c0392b;}
+.wb-s2{background:#e67e22;}
+.wb-s3{background:#2980b9;}
+.wb-s4{background:#27ae60;}
+.wb-s5{background:#8e44ad;}
+.wb-s6{background:#16a085;}
+.weight-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:1.2rem;}
+.wleg{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(247,245,240,.7);}
+.wleg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* ── MAIN ── */
+.main-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;}
+
+/* ── NAV ── */
+.nav{display:flex;gap:2px;border-bottom:2px solid var(--line);margin-bottom:2.5rem;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nbtn{background:none;border:none;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:var(--ink3);padding:10px 18px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .18s;}
+.nbtn:hover{color:var(--ink);}
+.nbtn.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600;}
+
+/* ── SECTION TITLE ── */
+.stitle{font-size:1.5rem;font-weight:700;letter-spacing:-.5px;margin-bottom:.3rem;}
+.ssub{color:var(--ink3);font-size:.88rem;margin-bottom:2rem;}
+.sec{display:none;}.sec.on{display:block;}
+
+/* ── MODULE CARDS ── */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem;}
+.mod-card{border:1.5px solid var(--line);border-radius:var(--radius3);overflow:hidden;background:#fff;}
+.mod-head{padding:1.25rem 1.25rem .9rem;border-bottom:1.5px solid var(--line);}
+.mh-top{display:flex;align-items:center;gap:10px;margin-bottom:.7rem;}
+.mod-num{width:36px;height:36px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.mod-pct{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:600;flex:1;}
+.mod-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;}
+.mod-name{font-size:1rem;font-weight:700;margin-bottom:3px;}
+.mod-sub{font-size:.8rem;color:var(--ink3);}
+.mod-body{padding:1rem 1.25rem;}
+.mod-topics{list-style:none;}
+.mod-topics li{font-size:.82rem;color:var(--ink2);padding:5px 0 5px 14px;position:relative;border-bottom:1px solid var(--paper2);}
+.mod-topics li:last-child{border-bottom:none;}
+.mod-topics li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--line2);}
+.mod-topics li.star::before{background:var(--m1);}
+.mod-topics li.star{color:var(--ink);font-weight:500;}
+.fire-tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:middle;}
+
+/* M1=red, M2=orange, M3=blue, M4=green, M5=purple, M6=teal */
+.m1 .mod-num{background:var(--m1l);color:var(--m1);}
+.m1 .mod-pct{color:var(--m1);}
+.m1 .mod-badge{background:var(--m1b);color:var(--m1);}
+.m1 .mod-topics li.star::before{background:var(--m1);}
+.m2 .mod-num{background:var(--m2l);color:var(--m2);}
+.m2 .mod-pct{color:var(--m2);}
+.m2 .mod-badge{background:var(--m2b);color:var(--m2);}
+.m2 .mod-topics li.star::before{background:var(--m2);}
+.m3 .mod-num{background:var(--m3l);color:var(--m3);}
+.m3 .mod-pct{color:var(--m3);}
+.m3 .mod-badge{background:var(--m3b);color:var(--m3);}
+.m3 .mod-topics li.star::before{background:var(--m3);}
+.m4 .mod-num{background:var(--m4l);color:var(--m4);}
+.m4 .mod-pct{color:var(--m4);}
+.m4 .mod-badge{background:var(--m4b);color:var(--m4);}
+.m4 .mod-topics li.star::before{background:var(--m4);}
+.m5 .mod-num{background:var(--m5l);color:var(--m5);}
+.m5 .mod-pct{color:var(--m5);}
+.m5 .mod-badge{background:var(--m5b);color:var(--m5);}
+.m5 .mod-topics li.star::before{background:var(--m5);}
+.m6 .mod-num{background:var(--m6l);color:var(--m6);}
+.m6 .mod-pct{color:var(--m6);}
+.m6 .mod-badge{background:var(--m6b);color:var(--m6);}
+.m6 .mod-topics li.star::before{background:var(--m6);}
+
+/* ── TOPIC MASTER TABLE ── */
+.filter-row{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.fbtn{background:#fff;border:1.5px solid var(--line);color:var(--ink3);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;cursor:pointer;transition:all .18s;}
+.fbtn:hover{border-color:var(--ink2);color:var(--ink);}
+.fbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.ttable{width:100%;border-collapse:collapse;font-size:.83rem;}
+.ttable thead th{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);}
+.ttable tbody td{padding:10px 10px;border-bottom:1px solid var(--paper3);vertical-align:top;}
+.ttable tbody tr:hover td{background:var(--paper2);}
+.tname{font-weight:600;color:var(--ink);margin-bottom:2px;}
+.twhy{font-size:.77rem;color:var(--ink3);}
+.tbadge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.3px;white-space:nowrap;}
+.bhi{background:var(--m1l);color:var(--m1);}
+.bme{background:var(--m2l);color:var(--m2);}
+.blo{background:var(--m4l);color:var(--m4);}
+.dhard{background:#fdf0ef;color:#c0392b;border:1px solid #f5c6c2;}
+.dmed{background:#fef5ec;color:#e67e22;border:1px solid #fad5aa;}
+.deas{background:#edfaf3;color:#27ae60;border:1px solid #a8e6c3;}
+.ttime{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--focus);font-weight:600;}
+.mod-tag{font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.3px;}
+
+/* ── WEEK PLAN ── */
+.wk-tabs{display:flex;gap:6px;margin-bottom:2rem;flex-wrap:wrap;}
+.wkbtn{background:#fff;border:1.5px solid var(--line);color:var(--ink3);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;padding:8px 22px;border-radius:var(--radius2);cursor:pointer;transition:all .2s;}
+.wkbtn:hover{border-color:var(--ink);color:var(--ink);}
+.wkbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.wk-hero{background:var(--ink);border-radius:var(--radius3);padding:1.5rem 2rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;}
+.wkh-left h3{font-size:1.2rem;font-weight:700;color:var(--paper);margin-bottom:.3rem;}
+.wkh-left p{font-size:.85rem;color:rgba(247,245,240,.6);}
+.wkh-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.wktag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(247,245,240,.8);font-size:11px;padding:3px 10px;border-radius:4px;}
+.days-col{display:flex;flex-direction:column;gap:8px;}
+.dc{border:1.5px solid var(--line);border-radius:var(--radius2);background:#fff;overflow:hidden;}
+.dc-head{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none;transition:background .15s;}
+.dc-head:hover{background:var(--paper2);}
+.dnum{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:3px 8px;color:var(--ink3);flex-shrink:0;}
+.dtitle{font-weight:600;font-size:.9rem;flex:1;}
+.dtime{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace;white-space:nowrap;}
+.darr{font-size:12px;color:var(--ink3);transition:transform .2s;}
+.dc.open .darr{transform:rotate(180deg);}
+.dc-body{display:none;padding:0 14px 12px;}
+.dc.open .dc-body{display:block;}
+.task-rows{margin-top:8px;}
+.tr-row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--paper3);align-items:flex-start;}
+.tr-row:last-child{border-bottom:none;}
+.tr-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.tr-txt{font-size:.82rem;color:var(--ink2);line-height:1.55;}
+.tr-txt strong{color:var(--ink);}
+.tr-txt code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:var(--paper2);padding:1px 5px;border-radius:3px;color:var(--focus);}
+
+/* ── DEEP DIVES ── */
+.deep-sel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.dsbtn{background:#fff;border:1.5px solid var(--line);color:var(--ink3);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;padding:5px 14px;border-radius:var(--radius);cursor:pointer;transition:all .18s;}
+.dsbtn:hover{border-color:var(--ink);color:var(--ink);}
+.dsbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.deep-panel{display:none;}.deep-panel.on{display:block;}
+.dp-top{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1.5rem;}
+.dp-badge-big{padding:6px 16px;border-radius:var(--radius2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.dp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.dp-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius2);padding:1.1rem;}
+.dp-card-title{font-size:.85rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:6px;}
+.dp-list{list-style:none;}
+.dp-list li{font-size:.8rem;color:var(--ink2);padding:4px 0 4px 12px;position:relative;border-bottom:1px solid var(--paper3);}
+.dp-list li:last-child{border-bottom:none;}
+.dp-list li::before{content:'→';position:absolute;left:0;color:var(--ink3);font-size:10px;top:5px;}
+.dp-list li strong{color:var(--ink);}
+.code-block{background:var(--ink);border-radius:var(--radius2);padding:1.25rem;margin:1rem 0;overflow-x:auto;}
+.code-block pre{font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.7;color:#f7f5f0;}
+.code-block .kw{color:#e06c75;}
+.code-block .ty{color:#98c379;}
+.code-block .st{color:#e5c07b;}
+.code-block .cm{color:#7f848e;}
+.code-block .nu{color:#d19a66;}
+.practice-box{background:var(--m3l);border:1.5px solid var(--m3b);border-radius:var(--radius2);padding:1.1rem;margin:1rem 0;}
+.pb-title{font-size:.8rem;font-weight:700;color:var(--m3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.6rem;}
+.pb-list{list-style:none;}
+.pb-list li{font-size:.82rem;color:var(--ink2);padding:4px 0;display:flex;gap:8px;}
+.pb-list li::before{content:'✦';color:var(--m3);font-size:10px;flex-shrink:0;margin-top:2px;}
+
+/* ── CHECKLIST ── */
+.prog-card{background:var(--ink);border-radius:var(--radius3);padding:1.5rem 2rem;margin-bottom:2rem;}
+.pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;}
+.pc-head span{font-size:.85rem;color:rgba(247,245,240,.6);}
+.pc-head strong{font-size:2rem;font-weight:700;color:#fff;font-family:'JetBrains Mono',monospace;}
+.prog-track{height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,#e67e22,#27ae60);border-radius:10px;transition:width .4s ease;}
+.ckg{margin-bottom:1.5rem;}
+.ckg-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem;padding-left:4px;}
+.ckitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);cursor:pointer;transition:background .15s;}
+.ckitem:hover{background:var(--paper2);}
+.ckitem input{width:15px;height:15px;accent-color:var(--ink);cursor:pointer;flex-shrink:0;}
+.ckitem label{font-size:.85rem;cursor:pointer;user-select:none;line-height:1.4;}
+.ckitem.done label{text-decoration:line-through;color:var(--ink3);}
+
+/* ── MOCK STRATEGY ── */
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem;}
+.mock-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius2);padding:1.2rem;}
+.mc-day{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:.4rem;}
+.mc-title{font-weight:700;margin-bottom:.5rem;}
+.mc-body{font-size:.82rem;color:var(--ink2);line-height:1.6;}
+.mc-target{display:inline-block;margin-top:.6rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;color:var(--m4);background:var(--m4l);padding:2px 8px;border-radius:4px;}
+.timeline-line{position:relative;padding-left:2rem;margin-bottom:2rem;}
+.timeline-line::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:1.5px;background:var(--line);}
+.tl-item{position:relative;margin-bottom:1.25rem;}
+.tl-item::before{content:'';position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--paper);}
+.tl-item h4{font-weight:600;font-size:.9rem;margin-bottom:3px;}
+.tl-item p{font-size:.82rem;color:var(--ink2);}
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+.tip-card{background:var(--paper2);border-radius:var(--radius2);padding:1rem;}
+.tip-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--line2);margin-bottom:.3rem;}
+.tip-card p{font-size:.82rem;color:var(--ink2);}
+
+@media(max-width:640px){
+  .hero{padding:2rem 1rem 1.5rem;}
+  .main-wrap{padding:1.5rem 1rem;}
+  .weight-section{padding:1.5rem 1rem;}
+  .wk-hero{padding:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <div class="ts-left">Microsoft Certification — MB-820</div>
+  <div class="ts-right">
+    <span class="ts-pill">Business Central Developer</span>
+    <span class="ts-pill hot">Passing Score: 700 / 1000</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Complete Study Guide</div></div>
+  <h1>MB-820 <em>Business Central</em><br>Developer Certification</h1>
+  <div class="hero-row">
+    <p class="hero-desc">All 6 exam domains — fully mapped, prioritised, and structured into daily tasks. Covers everything from AL Objects (the biggest domain) to XMLports, Telemetry, and REST API integration.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">6</div><div class="l">Modules</div></div>
+      <div class="hstat"><div class="n">45+</div><div class="l">Topics</div></div>
+      <div class="hstat"><div class="n">21</div><div class="l">Study Days</div></div>
+      <div class="hstat"><div class="n">3.5h</div><div class="l">Per Day</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WEIGHT BAR -->
+<div class="weight-section">
+  <div class="ws-inner">
+    <div class="ws-title">Exam Domain Weights — Where the Marks Live</div>
+    <div class="weight-bar">
+      <div class="wb-seg wb-s1" style="flex:12.5"><span class="wl">M1 · 10–15%</span></div>
+      <div class="wb-seg wb-s2" style="flex:12.5"><span class="wl">M2 · 10–15%</span></div>
+      <div class="wb-seg wb-s3" style="flex:37.5"><span class="wl">🔥 M3 · 35–40%</span></div>
+      <div class="wb-seg wb-s4" style="flex:17.5"><span class="wl">M4 · 15–20%</span></div>
+      <div class="wb-seg wb-s5" style="flex:12.5"><span class="wl">M5 · 10–15%</span></div>
+      <div class="wb-seg wb-s6" style="flex:12.5"><span class="wl">M6 · 10–15%</span></div>
+    </div>
+    <div class="weight-legend">
+      <div class="wleg"><div class="wleg-dot" style="background:#c0392b"></div>M1 · Describe BC</div>
+      <div class="wleg"><div class="wleg-dot" style="background:#e67e22"></div>M2 · Install &amp; Deploy</div>
+      <div class="wleg"><div class="wleg-dot" style="background:#2980b9"></div>M3 · AL Objects ★ Most Important</div>
+      <div class="wleg"><div class="wleg-dot" style="background:#27ae60"></div>M4 · AL Programming</div>
+      <div class="wleg"><div class="wleg-dot" style="background:#8e44ad"></div>M5 · Dev Tools &amp; Testing</div>
+      <div class="wleg"><div class="wleg-dot" style="background:#16a085"></div>M6 · Integration</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <nav class="nav">
+    <button class="nbtn on" onclick="show('modules',this)">📦 6 Modules</button>
+    <!-- <button class="nbtn" onclick="show('topics',this)">📋 All Topics</button>
+    <button class="nbtn" onclick="show('weekplan',this)">📅 3-Week Plan</button>
+    <button class="nbtn" onclick="show('deepdives',this)">🔬 Deep Dives</button>
+    <button class="nbtn" onclick="show('checklist',this)">✅ Tracker</button>
+    <button class="nbtn" onclick="show('mock',this)">🎯 Mock Strategy</button> -->
+  </nav>
+
+  <!-- ══ MODULES ══ -->
+  <div class="sec on" id="modules">
+    <div class="stitle">All 6 Exam Modules</div>
+    <div class="ssub">Each card shows weight, priority, and the exact sub-topics the exam tests. ★ = highest-frequency exam questions.</div>
+    <div class="mod-grid" id="modGrid"></div>
+  </div>
+
+  <!-- ══ TOPICS ══ -->
+  <div class="sec" id="topics">
+    <div class="stitle">Complete Topic List</div>
+    <div class="ssub">Sorted Hard → Easy. Filter by module or importance. Every topic that can appear on MB-820.</div>
+    <div class="filter-row" id="topicFilters"></div>
+    <table class="ttable"><thead><tr>
+      <th>#</th><th>Topic</th><th>Module</th><th>Difficulty</th><th>Importance</th><th>Time</th><th>Real-World Use</th>
+    </tr></thead><tbody id="topicTbody"></tbody></table>
+  </div>
+
+  <!-- ══ WEEK PLAN ══ -->
+  <div class="sec" id="weekplan">
+    <div class="stitle">3-Week Daily Study Plan</div>
+    <div class="ssub">Click a week tab, then expand any day for the full 3.5-hour breakdown. Sunday = revision + mini-project day.</div>
+    <div class="wk-tabs">
+      <button class="wkbtn on" onclick="showWeek(0,this)">Week 1 — Foundation</button>
+      <button class="wkbtn" onclick="showWeek(1,this)">Week 2 — Core Dev</button>
+      <button class="wkbtn" onclick="showWeek(2,this)">Week 3 — Advanced &amp; Exam</button>
+    </div>
+    <div id="weekOut"></div>
+  </div>
+
+  <!-- ══ DEEP DIVES ══ -->
+  <div class="sec" id="deepdives">
+    <div class="stitle">Topic Deep Dives</div>
+    <div class="ssub">Select any complex topic for a detailed concept breakdown, AL code sample, and hands-on practice tasks.</div>
+    <div class="deep-sel" id="deepSel"></div>
+    <div id="deepOut"></div>
+  </div>
+
+  <!-- ══ TRACKER ══ -->
+  <div class="sec" id="checklist">
+    <div class="stitle">Progress Tracker</div>
+    <div class="ssub">Check off tasks as you complete them. Track your readiness across all 6 modules.</div>
+    <div class="prog-card">
+      <div class="pc-head"><span>Overall Completion</span><strong id="pctNum">0%</strong></div>
+      <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    </div>
+    <div id="ckOut"></div>
+  </div>
+
+  <!-- ══ MOCK ══ -->
+  <div class="sec" id="mock">
+    <div class="stitle">Mock Test Strategy</div>
+    <div class="ssub">Three diagnostic rounds with targeted gap-fills between each. Finish Day 21 confident at 80%+.</div>
+    <div class="mock-grid">
+      <div class="mock-card"><div class="mc-day">Day 15</div><div class="mc-title">Mock 1 — Diagnostic</div><div class="mc-body">60 questions, 90 minutes, exam conditions. Don't study before — this measures your baseline. Every wrong answer becomes your study target.</div><div class="mc-target">Target: Identify weak spots</div></div>
+      <div class="mock-card"><div class="mc-day">Days 16–17</div><div class="mc-title">Weak Area Blitz</div><div class="mc-body">Spend 2 focused days rebuilding areas below 60%. AL Objects (M3) and Integration (M6) are the most common failure points.</div><div class="mc-target">Target: Cover all red areas</div></div>
+      <div class="mock-card"><div class="mc-day">Day 18</div><div class="mc-title">Mock 2 — Progress Check</div><div class="mc-body">Full 60-question mock. Compare with Mock 1 score by domain. Track improvement. Review every wrong answer against Microsoft Learn docs.</div><div class="mc-target">Target: 70%+</div></div>
+      <div class="mock-card"><div class="mc-day">Days 19–20</div><div class="mc-title">Final Polish</div><div class="mc-body">Targeted revision of remaining weak spots. Re-read your 3 cheat sheets. Practice edge-case AL syntax scenarios.</div><div class="mc-target">Target: No more red zones</div></div>
+      <div class="mock-card"><div class="mc-day">Day 21</div><div class="mc-title">Mock 3 — Final Sim</div><div class="mc-body">Third mock at full exam speed. Practice finishing in 80 minutes to leave 10 mins for review. Build confidence not just knowledge.</div><div class="mc-target">Target: 80%+</div></div>
+    </div>
+    <div class="stitle" style="margin-top:2rem;font-size:1.1rem">Exam Technique</div>
+    <div class="tip-grid">
+      <div class="tip-card"><div class="tip-num">01</div><p>Read every word carefully — MB-820 wording is very precise. "MUST" and "CAN" mean completely different things.</p></div>
+      <div class="tip-card"><div class="tip-num">02</div><p>Eliminate the 2 obviously wrong options first. You're then choosing between 2, not 4 — much higher odds.</p></div>
+      <div class="tip-card"><div class="tip-num">03</div><p>For code questions, trace through the execution mentally. Ask: what type is this? What trigger fires here?</p></div>
+      <div class="tip-card"><div class="tip-num">04</div><p>Mark uncertain questions and move on. Return with fresh eyes. Never leave blanks — no penalty for wrong answers.</p></div>
+      <div class="tip-card"><div class="tip-num">05</div><p>Case study questions come last. Allocate at least 20 minutes. Read the scenario fully before looking at questions.</p></div>
+      <div class="tip-card"><div class="tip-num">06</div><p>If two answers look right, pick the one that aligns with the Microsoft-recommended pattern, not the "it works" pattern.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const MODULES = [
+  { id:'m1', cls:'m1', num:'M1', pct:'10–15%', badge:'Concept', name:'Describe Business Central', sub:'Architecture, extension model, SaaS vs On-Prem',
+    topics:[
+      { text:'3-Tier Architecture (Client → Server → Database)', star:true },
+      { text:'Base App vs System App — what each contains', star:true },
+      { text:'Extension Model: why it replaces customisation', star:true },
+      { text:'SaaS vs On-Premises feature differences', star:false },
+      { text:'Update lifecycle: Major (Spring/Autumn) + Minor waves', star:false },
+      { text:'AppSource publishing flow end-to-end', star:true },
+      { text:'BC ecosystem: ISVs, VARs, Microsoft Partners', star:false },
+      { text:'Extension dependencies and app.json structure', star:true },
+    ]},
+  { id:'m2', cls:'m2', num:'M2', pct:'10–15%', badge:'Practical', name:'Install, Develop & Deploy', sub:'VS Code, debugging, deployment pipeline',
+    topics:[
+      { text:'VS Code + AL Language extension setup', star:true },
+      { text:'launch.json — server types, authentication, snapshotit', star:true },
+      { text:'app.json — id, version, affixes, dependencies, target', star:true },
+      { text:'Debugging: breakpoints, call stack, variable watch', star:true },
+      { text:'Attach debugger to running service', star:false },
+      { text:'Publish, install, uninstall, sync extensions', star:true },
+      { text:'Multi-language handling: labels, translation files', star:false },
+      { text:'AppSourceCop analyser rules and how to fix them', star:true },
+      { text:'Docker / BcContainerHelper for local dev', star:false },
+    ]},
+  { id:'m3', cls:'m3', num:'M3', pct:'35–40%', badge:'🔥 MOST IMPORTANT', name:'AL Objects', sub:'Tables, Pages, Reports, XMLports, Codeunits, Permissions, Queries',
+    topics:[
+      { text:'Tables: fields, keys, triggers, FlowFields, FlowFilters', star:true },
+      { text:'Table extensions: adding fields to standard tables', star:true },
+      { text:'Pages: all types — Card, List, Document, Worksheet, RoleCenter, API', star:true },
+      { text:'Page extensions: modifying standard pages, actions', star:true },
+      { text:'Enums: definition, extensibility, use in filters', star:true },
+      { text:'Reports: DataItems, columns, request page, triggers', star:true },
+      { text:'RDLC layouts vs Word layouts — when to use each', star:true },
+      { text:'Report extensions: adding columns to existing reports', star:true },
+      { text:'Processing-only reports: batch operations without output', star:false },
+      { text:'XMLports: import/export data, node structure, triggers', star:true },
+      { text:'Codeunits: business logic, single-instance, OnRun', star:true },
+      { text:'Event publishers: Business Events vs Integration Events', star:true },
+      { text:'Event subscribers: attribute syntax, GlobalVarAccess', star:true },
+      { text:'Install codeunits: OnInstallAppPerCompany trigger', star:true },
+      { text:'Upgrade codeunits: OnUpgradePerCompany, UpgradeTag', star:true },
+      { text:'Interfaces: defining contracts, multiple implementations', star:false },
+      { text:'Permission sets: RIMDX, AL-based PermissionSet object', star:true },
+      { text:'PermissionSet extensions: adding to existing sets', star:false },
+      { text:'Entitlement objects: licensing for AppSource apps', star:true },
+      { text:'Queries: Normal vs API, DataItems, joins, aggregation', star:true },
+    ]},
+  { id:'m4', cls:'m4', num:'M4', pct:'15–20%', badge:'Logic', name:'AL Programming', sub:'Variables, loops, functions, error handling, UI, profiles',
+    topics:[
+      { text:'Data types: Text, Code, Integer, Decimal, Boolean, Date, Option', star:true },
+      { text:'Variables: local vs global, temporary records, var parameters', star:true },
+      { text:'Loops: for, while, repeat-until, foreach', star:true },
+      { text:'Conditions: if-then-else, case statement', star:false },
+      { text:'Record operations: SETRANGE, SETFILTER, FINDSET, FIND', star:true },
+      { text:'Built-in functions: CALCFIELDS, CALCDATE, FORMAT, COPYSTR', star:true },
+      { text:'Error handling: ERROR, CONFIRM, MESSAGE, TryFunction', star:true },
+      { text:'File handling in AL: InStream, OutStream, Blob fields', star:false },
+      { text:'Profiles: Page Customisation, Role-specific layouts', star:true },
+      { text:'Views: saved filters and sort orders on list pages', star:false },
+      { text:'Onboarding: Assisted Setup, Checklist, Teaching Tips', star:false },
+    ]},
+  { id:'m5', cls:'m5', num:'M5', pct:'10–15%', badge:'Quality', name:'Development Tools & Testing', sub:'Test codeunits, test toolkit, telemetry with App Insights',
+    topics:[
+      { text:'Test codeunit: Subtype=Test, [Test] attribute', star:true },
+      { text:'Handler functions: MessageHandler, ConfirmHandler, etc.', star:true },
+      { text:'Initialize() pattern and test data isolation', star:true },
+      { text:'LibraryAssert, LibrarySales, LibraryPurchase usage', star:true },
+      { text:'Test Runner: running and filtering test suites', star:false },
+      { text:'Azure Application Insights: what telemetry BC emits', star:true },
+      { text:'Custom telemetry: LogMessage in AL code', star:true },
+      { text:'AL Profiler: identifying slow code paths', star:false },
+    ]},
+  { id:'m6', cls:'m6', num:'M6', pct:'10–15%', badge:'Integration', name:'Integration', sub:'REST APIs, OData, HttpClient, JSON, external services',
+    topics:[
+      { text:'API page type: APIVersion, EntityName, EntitySetName', star:true },
+      { text:'OData v4 operations: GET, POST, PATCH, DELETE, $filter, $expand', star:true },
+      { text:'HttpClient: HttpRequestMessage, HttpResponseMessage', star:true },
+      { text:'HttpContent and reading response body', star:true },
+      { text:'JSON handling: JsonObject, JsonArray, JsonToken, JsonValue', star:true },
+      { text:'OAuth 2.0 flow for BC API authentication', star:false },
+      { text:'SOAP web services: publishing pages/codeunits, WSDL', star:false },
+      { text:'Azure Functions integration patterns', star:false },
+      { text:'Power Platform connectors (Power Automate + BC)', star:false },
+    ]},
+];
+
+const TOPICS = [
+  // M3 Hard first
+  {m:'M3',n:'Events: Publisher & Subscriber Architecture',d:'hard',i:'high',t:'4h',why:'Every real BC project uses event subscriptions to extend base app without modifying it.'},
+  {m:'M3',n:'Upgrade Codeunits & UpgradeTag pattern',d:'hard',i:'high',t:'3h',why:'AppSource mandates proper upgrade paths. Every v2 publish needs data migration handling.'},
+  {m:'M5',n:'AL Test Framework & Handler Functions',d:'hard',i:'high',t:'4h',why:'AppSource validation requires test coverage. Enterprise projects rely on automated tests.'},
+  {m:'M6',n:'HttpClient + JSON parsing in AL',d:'hard',i:'high',t:'3h',why:'Every BC integration (currency rates, 3rd party ERP, APIs) uses this daily.'},
+  {m:'M3',n:'Entitlement Objects & Licensing',d:'hard',i:'high',t:'3h',why:'Mandatory for AppSource. Controls which users can access your extension functionality.'},
+  {m:'M3',n:'XMLports — Import & Export',d:'hard',i:'high',t:'3h',why:'Used for data migration, bank file import/export, EDI file handling in real projects.'},
+  {m:'M5',n:'Azure Application Insights & Custom Telemetry',d:'hard',i:'medium',t:'3h',why:'SaaS partners must instrument apps for support monitoring and usage analysis.'},
+  {m:'M2',n:'AppSourceCop Rules & Affix Configuration',d:'hard',i:'medium',t:'2h',why:'Every app going to AppSource must pass AppSourceCop without warnings.'},
+  // Medium difficulty
+  {m:'M3',n:'Report Extensions & Custom RDLC Layouts',d:'medium',i:'high',t:'3h',why:'Every BC customer needs branded Sales Invoices, POs, and statements.'},
+  {m:'M3',n:'API Pages — OData v4',d:'medium',i:'high',t:'3h',why:'Power BI, Power Automate, and 3rd-party apps connect to BC via API pages daily.'},
+  {m:'M3',n:'Codeunit Business Logic Design',d:'medium',i:'high',t:'3h',why:'All posting, validation, and calculation logic lives in codeunits.'},
+  {m:'M3',n:'Processing-Only Reports',d:'medium',i:'medium',t:'2h',why:'Used for batch operations (mass update, recalculate) triggered from a report request page.'},
+  {m:'M3',n:'Interfaces in AL',d:'medium',i:'medium',t:'2h',why:'Enables open/closed principle — third parties can implement your interface differently.'},
+  {m:'M4',n:'Trigger Execution Order & Transaction Control',d:'medium',i:'high',t:'2h',why:'Knowing exact trigger order prevents production bugs in sales/purchase flows.'},
+  {m:'M4',n:'TryFunction & Error Handling Patterns',d:'medium',i:'high',t:'2h',why:'Graceful error handling is required for integrations and any posting codeunit.'},
+  {m:'M4',n:'Record Filters: SETRANGE, SETFILTER, MARKEDONLY',d:'medium',i:'high',t:'2h',why:'Data access patterns — used in every report, codeunit, and integration.'},
+  {m:'M3',n:'Permission Sets (AL-based) — RIMDX model',d:'medium',i:'high',t:'2h',why:'Every deployment needs correct permissions. AppSource requires PermissionSet objects.'},
+  {m:'M3',n:'Queries: Joins, Aggregations & API Queries',d:'medium',i:'high',t:'2h',why:'Efficient multi-table data access for reports and analytics.'},
+  {m:'M4',n:'Profiles, Page Customisation & Views',d:'medium',i:'medium',t:'2h',why:'Role Center configuration is a common client requirement in all BC projects.'},
+  {m:'M6',n:'SOAP Web Services & OData (legacy)',d:'medium',i:'medium',t:'2h',why:'Legacy systems and some Power Automate scenarios still use SOAP.'},
+  {m:'M4',n:'InStream / OutStream / Blob handling',d:'medium',i:'medium',t:'2h',why:'File upload/download, PDF attachment, image storage in BC.'},
+  // Easy
+  {m:'M1',n:'BC 3-Tier Architecture',d:'easy',i:'high',t:'2h',why:'Foundation — exam always tests architecture knowledge.'},
+  {m:'M1',n:'Extension Model vs C/AL Customisation',d:'easy',i:'high',t:'2h',why:'The core philosophy of modern BC development. Heavily tested.'},
+  {m:'M1',n:'SaaS vs On-Prem Feature Differences',d:'easy',i:'medium',t:'1h',why:'Exam tests whether you know which features are SaaS-only.'},
+  {m:'M1',n:'AppSource Publishing Flow',d:'easy',i:'high',t:'1h',why:'Exam tests the end-to-end steps to publish and maintain an app.'},
+  {m:'M2',n:'VS Code + AL Extension + launch.json',d:'easy',i:'high',t:'2h',why:'Entry point for all BC development. Must know cold.'},
+  {m:'M2',n:'Debugging — Breakpoints & Variable Watch',d:'easy',i:'high',t:'2h',why:'Daily developer tool. Exam tests attach debugger vs snapshot debugging.'},
+  {m:'M2',n:'Publish / Sync / Install Extension',d:'easy',i:'high',t:'1h',why:'The deployment commands run dozens of times per day in BC dev.'},
+  {m:'M3',n:'Table Anatomy: Fields, Keys, Properties',d:'easy',i:'high',t:'2h',why:'Tables are the base of everything. FlowFields, field groups, keys.'},
+  {m:'M3',n:'Table Extensions: Extending Standard Tables',d:'easy',i:'high',t:'2h',why:'Adding fields to Customer, Vendor, Item is the most common dev task.'},
+  {m:'M3',n:'Page Types: Card, List, Document, RoleCenter',d:'easy',i:'high',t:'2h',why:'Knowing which page type to use for which purpose is fundamental.'},
+  {m:'M3',n:'Page Extensions: Modifying Standard Pages',d:'easy',i:'high',t:'2h',why:'Customising Sales Order, Customer Card etc. is daily BC dev work.'},
+  {m:'M3',n:'Enum Objects & Extensibility',d:'easy',i:'medium',t:'1h',why:'Enums replace Option fields; extensibility is key for AppSource.'},
+  {m:'M4',n:'AL Data Types & Variable Declarations',d:'easy',i:'high',t:'2h',why:'Foundation of all AL code. Text vs Code, Integer vs Decimal.'},
+  {m:'M4',n:'Loops & Conditions in AL',d:'easy',i:'medium',t:'1h',why:'Core programming constructs used in every codeunit and trigger.'},
+  {m:'M4',n:'Onboarding: Assisted Setup & Teaching Tips',d:'easy',i:'low',t:'1h',why:'Adds polish to AppSource apps. Exam may include 1-2 questions.'},
+  {m:'M2',n:'Docker / BcContainerHelper Setup',d:'easy',i:'medium',t:'1h',why:'Fastest way to get a local BC dev environment running.'},
+  {m:'M2',n:'Multi-Language Labels & Translation Files',d:'easy',i:'medium',t:'1h',why:'Mandatory for AppSource; labels must be used for all UI text.'},
+];
+
+const WEEKS = [
+  { title:'Week 1 — Foundation', theme:'BC concepts, environment setup, AL basics, Tables & Pages', tags:['M1 Describe BC','M2 Environment','M3 Tables','M3 Pages','AL Basics'],
+    days:[
+      {d:1,title:'BC Architecture + Extension Model + VS Code Setup',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Read M1 — 3-tier architecture, Base vs System App, SaaS vs On-Prem. Draw the architecture yourself on paper.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Install VS Code + AL Language extension. Create first extension: Hello World codeunit. Configure <code>launch.json</code> with your sandbox. Publish and run.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> Write answers: What is the extension model? What is the difference between Base App and System App?'},
+      ]},
+      {d:2,title:'app.json, AppSourceCop, Debugging & Deployment',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Study <code>app.json</code> — every field (id, name, version, affixes, dependencies, target). Understand <code>publisher.affix</code>. Understand publish vs install vs sync.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Enable AppSourceCop. Introduce a naming violation — see the error. Fix it. Set 3 breakpoints in your codeunit, attach debugger, watch variables in the call stack.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What are the 3 steps to deploy an extension? What is the purpose of an affix?'},
+      ]},
+      {d:3,title:'Tables — Structure, Fields, Keys, FlowFields, Triggers',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Table anatomy: field types, DataClassification, primary key, secondary keys. FlowField types (Sum, Count, Exist, Lookup). CALCFIELDS. OnInsert/OnModify/OnDelete/OnRename triggers.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Build table <code>Project Task</code> with 10 fields (No., Project No., Description, Status as Enum, Priority, Due Date, Assigned User, Completed Date, Notes, Hours). Add FlowField "Total Hours This Project" summing hours. Add secondary key on Project No.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> When is CALCFIELDS needed vs automatic? What is DataClassification and why does AppSourceCop enforce it?'},
+      ]},
+      {d:4,title:'Pages — All Types, Actions, Triggers, FactBoxes',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> All page types and when to use each. Actions (area, promoted, promoted category). Page triggers (OnOpenPage, OnAfterGetRecord, OnQueryClosePage). FactBox area. SubPages.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Build Card page and List page for Project Task. Add a FactBox showing related records. Add action "Mark Complete" that sets Status and Completed Date. Add "New Task" action on list page.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> List 5 page types and when each is used. What is the difference between a FactBox and a SubPage?'},
+      ]},
+      {d:5,title:'Table Extensions & Page Extensions',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> <code>tableextension</code> and <code>pageextension</code> objects. Extending standard tables (Customer, Sales Header). Modifying page layout — addlast, addafter, movefirst. Field groups.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Add 4 custom fields to Customer table (Industry, Credit Rating, Loyalty Points, Account Manager). Extend Customer Card with a new FastTab "Custom Info" showing all 4 fields. Add OnValidate to Credit Rating field.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the difference between <code>tableextension</code> and a new table? What can you NOT do in a table extension?'},
+      ]},
+      {d:6,title:'AL Data Types, Record CRUD, SETRANGE & SETFILTER',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> All AL data types. Record.GET, FIND, FINDFIRST, FINDLAST, FINDSET, NEXT. INSERT, MODIFY, DELETE, DELETEALL. SETRANGE, SETFILTER with wildcards. MARKEDONLY. IsEmpty, Count.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Write codeunit with 3 procedures: (1) Find all Customers in City "London" with Balance > 1000 and print count, (2) Update all Project Tasks overdue to Status = Overdue, (3) Sum all task hours per Project into a temp table.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the difference between FIND and GET? When would you use a temporary record?'},
+      ]},
+      {d:7,title:'SUNDAY — Week 1 Revision + Mini Project',t:'3.5h',tasks:[
+        {i:'🔁',t:'<strong>Revision (1h):</strong> Re-read all notes from Days 1-6. Identify any gaps. Write your Week 1 cheat sheet (1 page).'},
+        {i:'💻',t:'<strong>Mini Project (2h):</strong> Build complete "Project Management" extension: 2 tables (Project, Task), table extensions on Customer (link Project), 2 pages each, event subscriber that logs when a task is completed.'},
+        {i:'✅',t:'<strong>Self-Test (30m):</strong> Answer 20 questions on Week 1 topics from ExamTopics or Microsoft Learn. Target: 75%+.'},
+      ]},
+    ]
+  },
+  { title:'Week 2 — Core Development', theme:'Reports, XMLports, Codeunits, Events, APIs, Integration, Testing', tags:['M3 Reports','M3 XMLports','M3 Events','M4 Logic','M6 Integration'],
+    days:[
+      {d:8,title:'Reports — DataItems, Triggers, RDLC & Word Layouts',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Report object structure. DataItem nesting and linking. OnPreReport, OnPreDataItem, OnAfterGetRecord, OnPostDataItem. Request page. RDLC vs Word layouts. SaveAsPDF, SaveAsExcel.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Build "Project Status Report": DataItem 1 = Customer, DataItem 2 = Project (linked), DataItem 3 = Project Task (linked). Group by Customer. Show totals (task count, total hours). Request page with date filter.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the order of trigger execution in a report with 2 nested DataItems? When would you choose Word over RDLC layout?'},
+      ]},
+      {d:9,title:'Report Extensions & Processing-Only Reports',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> <code>reportextension</code> object. Adding DataItems, columns, triggers. Processing-only report (no layout, just code). Custom layout objects and layout selection.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> (1) Extend standard Sales Invoice report — add your custom Customer fields. (2) Build a processing-only report to batch-update Project Task priorities based on due date. Test both.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> When should you use a processing-only report vs a codeunit? What are the limitations of reportextension?'},
+      ]},
+      {d:10,title:'XMLports — Import & Export Data',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> XMLport object. Direction (Import/Export/Both). Format (XML/Variable text/Fixed text). Node structure: Element, Attribute. Triggers: OnBeforeInsertRecord, OnAfterInsertRecord, OnAfterGetRecord. FieldSeparator, RecordSeparator.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> (1) Build an XML import for Project Tasks from an XML file — parse each task node, insert to table. (2) Build a CSV export of all open Project Tasks. Test import by creating a sample XML file and running the XMLport.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the difference between XMLport and a dataport? What triggers fire during import? How do you handle errors mid-import?'},
+      ]},
+      {d:11,title:'Codeunits + Trigger Order + Error Handling',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Codeunit design patterns. Single-instance codeunits. OnRun. Access modifiers. Full trigger execution order for a record insert. COMMIT in events (why it is dangerous). TryFunction.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Build "Task Validation Engine" codeunit: ValidateDeadline (TryFunction), CalculatePriority, PostCompletionLog. In OnValidate of Task.Due Date, call ValidateDeadline and handle the error gracefully.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> Write the exact trigger sequence when a user modifies a field on a page. What happens if you call COMMIT inside an event subscriber?'},
+      ]},
+      {d:12,title:'Events & Subscriptions — Full Pattern',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Business Events vs Integration Events. Declaring publishers with [BusinessEvent] and [IntegrationEvent]. Subscribing with [EventSubscriber]. GlobalVarAccess. Event chaining. Install and upgrade codeunit events.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> (1) Subscribe to OnAfterPostSalesDoc — log to your custom table. (2) Publish your own Business Event "OnBeforeTaskComplete". (3) Create an install codeunit that seeds default Project data on first install.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the difference between Business and Integration events? When do you write your own publisher?'},
+      ]},
+      {d:13,title:'AL Programming — Queries, Loops, Profiles, Onboarding',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Query object with SUM, COUNT, AVG aggregation. Joins in AL queries. Profiles and page customisation. Views on list pages. Assisted Setup, Checklist framework, Teaching Tips.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> (1) Build a Query: "Tasks per Project with Total Hours" using SUM aggregation. (2) Create a Profile "Project Manager" with customised page layout. (3) Add an Assisted Setup entry that guides new users to create their first Project.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is the difference between a Query and a FINDSET loop for aggregation? When would you use a Profile vs a page extension?'},
+      ]},
+      {d:14,title:'SUNDAY — API Integration + JSON + Week 2 Revision',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> API page type properties. OData v4 operations ($filter, $expand, $select, $orderby). HttpClient in AL. JSON object model (JsonObject, JsonArray, JsonToken).'},
+        {i:'💻',t:'<strong>Mini Project (2h):</strong> (1) Create an API page for Project Task. (2) Test with Postman: GET all, POST new task, PATCH status. (3) Call an external API (e.g. exchange rate) using HttpClient, parse the JSON, store result.'},
+        {i:'✅',t:'<strong>Self-Test (30m):</strong> 25 questions across M1-M4+M6. Target: 72%+.'},
+      ]},
+    ]
+  },
+  { title:'Week 3 — Advanced, Testing & Exam', theme:'Permissions, Upgrade codeunits, Test framework, Telemetry, Mock exams, Final polish', tags:['M3 Permissions','M3 Upgrade','M5 Testing','M5 Telemetry','Exam Prep'],
+    days:[
+      {d:15,title:'Permission Sets, Entitlements & Security Model',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> AL-based PermissionSet object (replaces XML approach). RIMDX permissions. PermissionSetExtension. Entitlement objects — ObjectType (PermissionSet), Id, Type (Role). Role assignments in AppSource.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Create 3 PermissionSets: "Project Viewer" (R only on all objects), "Project Editor" (RIMD), "Project Admin" (RIMDX). Create Entitlement object linking to Project Admin. Test each role in sandbox.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is an Entitlement and why is it required for AppSource? What does X permission allow?'},
+      ]},
+      {d:15,title:'Mock Exam 1 + Gap Analysis',t:'3.5h',tasks:[
+        {i:'🎯',t:'<strong>Mock Exam (90m):</strong> Take a full 60-question mock. Timer on. Real exam conditions. Use MeasureUp or ExamTopics.'},
+        {i:'📊',t:'<strong>Gap Analysis (1h):</strong> Categorise every wrong answer by module. Build your "Weak Spots" list. Which modules are red?'},
+        {i:'🔁',t:'<strong>Review (1h):</strong> For each wrong answer, find the Microsoft Learn article. Read it. Note the exact concept.'},
+      ]},
+      {d:16,title:'Upgrade Codeunits & Data Migration Patterns',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Install codeunit triggers. Upgrade codeunit triggers. UpgradeTag — what it is, why it prevents duplicate runs. Migrating data from one field/table to another. Version comparison.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Create a v2 of your Project Task table: rename Status (Option) to Status (Enum). Write an upgrade codeunit that reads the old integer values and writes the correct Enum values. Use UpgradeTag.RegisterUpgrade.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What triggers fire in an upgrade codeunit? What happens if you forget UpgradeTag and deploy twice?'},
+      ]},
+      {d:17,title:'AL Test Framework — Full Pattern',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> Test codeunit anatomy. [Test], [HandlerFunctions] attributes. MessageHandler, ConfirmHandler, PageHandler. LibraryAssert.AreEqual, IsTrue, ExpectedError. Initialize() and test isolation.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> Write 5 test functions for your Task Validation Engine codeunit: TestValidDeadline, TestExpiredDeadline, TestNullProject, TestPriorityCalculation, TestCompletionLog. Use ConfirmHandler for any confirm dialogs.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> Why does Initialize() use a boolean guard? What is a HandlerFunction and when is it mandatory?'},
+      ]},
+      {d:18,title:'Telemetry, Performance & AL Profiler',t:'3.5h',tasks:[
+        {i:'📖',t:'<strong>Concept (1h):</strong> What BC telemetry events exist (page views, report runs, job queue). Custom telemetry with LogMessage. AL Profiler: how to capture and read a profile. SetLoadFields for partial records. Avoiding CALCFIELDS in loops.'},
+        {i:'💻',t:'<strong>Practice (2h):</strong> (1) Add LogMessage calls to your Task completion procedure. (2) Use SetLoadFields to load only 3 fields in a large loop. (3) Run AL Profiler on your Project Status report and identify the slowest DataItem trigger.'},
+        {i:'🔁',t:'<strong>Revision (30m):</strong> What is SetLoadFields? Why should you never call CALCFIELDS inside a FINDSET loop?'},
+      ]},
+      {d:19,title:'Mock Exam 2 + Weak Area Deep Dive',t:'3.5h',tasks:[
+        {i:'🎯',t:'<strong>Mock Exam 2 (90m):</strong> Second full mock. Target 70%+. Note time taken per question.'},
+        {i:'📊',t:'<strong>Deep Dive (2h):</strong> Focus the remaining time on your top 2 weak modules. Re-read notes, rebuild the relevant practice mini-project from scratch.'},
+      ]},
+      {d:20,title:'Full Revision — Cheat Sheets & AppSource End-to-End',t:'3.5h',tasks:[
+        {i:'🔁',t:'<strong>Revision (1.5h):</strong> Re-read all 3 weekly cheat sheets. Consolidate into one master sheet. Focus on: event syntax, XMLport triggers, test codeunit pattern, upgrade codeunit, API page properties.'},
+        {i:'💻',t:'<strong>Practice (1h):</strong> Walk through the full AppSource publishing checklist from scratch: correct app.json, AppSourceCop clean, PermissionSets, Entitlements, labels on all UI text, install codeunit.'},
+        {i:'✅',t:'<strong>Self-Test (1h):</strong> 30 questions across all 6 modules. Target: 78%+.'},
+      ]},
+      {d:21,title:'Mock Exam 3 + Final Confidence Session',t:'3.5h',tasks:[
+        {i:'🎯',t:'<strong>Mock Exam 3 (90m):</strong> Final mock. Target 80%+. Practice finishing in 78 minutes. Review marked questions in remaining time.'},
+        {i:'🔁',t:'<strong>Light Review (1h):</strong> Read master cheat sheet once. Browse your best mini-project code. No new topics.'},
+        {i:'😌',t:'<strong>Prepare (30m):</strong> Set up exam login, have ID ready, clear desk. Early night. You are ready.'},
+      ]},
+    ]
+  },
+];
+
+const DEEP_TOPICS = [
+  { id:'events', label:'Events & Subscriptions',
+    desc:'The most important architecture pattern in modern AL development. Used in every non-trivial BC extension.',
+    concepts:['Business Events are meant for end users to subscribe to (documented, stable).','Integration Events are technical contracts between extensions (may change).','Internal Events are private — only within the same extension.','Publishers declare the event signature. Subscribers react to it.','GlobalVarAccess=true on subscriber allows modifying the published record.'],
+    code:`<span class="cm">// 1. Declare an Integration Event publisher</span>
+<span class="kw">codeunit</span> <span class="nu">50100</span> <span class="st">"Task Management Events"</span>
+{
+    [<span class="ty">IntegrationEvent</span>(<span class="kw">false</span>, <span class="kw">false</span>)]
+    <span class="kw">procedure</span> OnBeforeTaskComplete(
+        <span class="kw">var</span> TaskRec: Record <span class="st">"Project Task"</span>;
+        <span class="kw">var</span> IsHandled: Boolean)
+    <span class="kw">begin</span>
+    <span class="kw">end</span>;
+}
+
+<span class="cm">// 2. Subscribe to the event in another codeunit</span>
+<span class="kw">codeunit</span> <span class="nu">50101</span> <span class="st">"Task Completion Subscriber"</span>
+{
+    [<span class="ty">EventSubscriber</span>(ObjectType::Codeunit,
+        Codeunit::<span class="st">"Task Management Events"</span>,
+        <span class="st">'OnBeforeTaskComplete'</span>, <span class="st">''</span>, <span class="kw">false</span>, <span class="kw">false</span>)]
+    <span class="kw">local procedure</span> OnBeforeTaskCompleteHandler(
+        <span class="kw">var</span> TaskRec: Record <span class="st">"Project Task"</span>;
+        <span class="kw">var</span> IsHandled: Boolean)
+    <span class="kw">begin</span>
+        <span class="cm">// Validate or modify before completion</span>
+        <span class="kw">if</span> TaskRec.Hours = <span class="nu">0</span> <span class="kw">then</span>
+            <span class="ty">Error</span>(<span class="st">'Cannot complete a task with zero hours logged.'</span>);
+    <span class="kw">end</span>;
+}`,
+    practice:['Subscribe to OnAfterPostSalesDoc and log to a custom table','Publish your own BusinessEvent on a table trigger','Subscribe to OnBeforeValidateEvent of a standard table field','Chain two events: publisher A calls publisher B','Use GlobalVarAccess=true to modify a parameter in the publisher']
+  },
+  { id:'xmlport', label:'XMLports',
+    desc:'Used for data import/export: bank files, EDI, data migration, CSV/XML interchange.',
+    concepts:['XMLport can Import, Export, or both (Direction property).','Format: XML, Variable Text (CSV), Fixed Text.','Node types: Element (XML tags) and Attribute (XML attributes).','Triggers: OnBeforeInsertRecord (validate before save), OnAfterInsertRecord, OnAfterGetRecord (export).','FieldSeparator and RecordSeparator define CSV structure.'],
+    code:`<span class="kw">xmlport</span> <span class="nu">50200</span> <span class="st">"Import Project Tasks CSV"</span>
+{
+    Direction = Import;
+    Format = VariableText;
+    FieldSeparator = <span class="st">','</span>;
+    RecordSeparator = <span class="st">'\\n'</span>;
+    TextEncoding = UTF8;
+
+    schema
+    {
+        textelement(Root)
+        {
+            tableelement(TaskRec; <span class="st">"Project Task"</span>)
+            {
+                fieldelement(No; TaskRec.<span class="st">"No."</span>) { }
+                fieldelement(Description; TaskRec.Description) { }
+                fieldelement(Hours; TaskRec.Hours) { }
+
+                <span class="kw">trigger</span> OnBeforeInsertRecord()
+                <span class="kw">begin</span>
+                    <span class="cm">// Validate before insert</span>
+                    <span class="kw">if</span> TaskRec.Hours < <span class="nu">0</span> <span class="kw">then</span>
+                        <span class="ty">Error</span>(<span class="st">'Hours cannot be negative for task %1'</span>, TaskRec.<span class="st">"No."</span>);
+                <span class="kw">end</span>;
+            }
+        }
+    }
+}`,
+    practice:['Build XML import for Customer data with OnBeforeInsertRecord validation','Build CSV export of all open Sales Orders','Build a bidirectional XMLport for Item data','Handle import errors gracefully with a log table','Test XMLport with a malformed file — does it error correctly?']
+  },
+  { id:'testing', label:'AL Test Framework',
+    desc:'Required for AppSource. Ensures your code does not break on every BC update.',
+    concepts:['Test codeunit has Subtype = Test.','[Test] attribute marks a function as a test case.','Initialize() runs before each test — use a boolean guard to run setup once.','HandlerFunctions intercept UI dialogs (MessageHandler, ConfirmHandler, PageHandler).','LibraryAssert.AreEqual(Expected, Actual, ErrorMsg) is the primary assertion.'],
+    code:`<span class="kw">codeunit</span> <span class="nu">50300</span> <span class="st">"Task Validation Tests"</span>
+{
+    Subtype = Test;
+    <span class="kw">var</span>
+        IsInitialized: Boolean;
+        LibraryAssert: Codeunit <span class="st">"Library Assert"</span>;
+
+    [<span class="ty">Test</span>]
+    <span class="kw">procedure</span> TestValidDeadlinePasses()
+    <span class="kw">var</span>
+        TaskRec: Record <span class="st">"Project Task"</span>;
+        ValidationEngine: Codeunit <span class="st">"Task Validation Engine"</span>;
+    <span class="kw">begin</span>
+        Initialize();
+        TaskRec.<span class="st">"Due Date"</span> := <span class="ty">CalcDate</span>(<span class="st">'+7D'</span>, Today);
+        LibraryAssert.IsTrue(
+            ValidationEngine.ValidateDeadline(TaskRec),
+            <span class="st">'Future deadline should pass validation'</span>);
+    <span class="kw">end</span>;
+
+    [<span class="ty">Test</span>]
+    <span class="kw">procedure</span> TestExpiredDeadlineFails()
+    <span class="kw">begin</span>
+        Initialize();
+        <span class="cm">// Test that past deadline raises error</span>
+        LibraryAssert.ExpectedError(<span class="st">'Deadline has passed'</span>);
+        <span class="cm">// ... call code that should error</span>
+    <span class="kw">end</span>;
+
+    <span class="kw">local procedure</span> Initialize()
+    <span class="kw">begin</span>
+        <span class="kw">if</span> IsInitialized <span class="kw">then exit</span>;
+        <span class="cm">// Setup: create base test data</span>
+        IsInitialized := <span class="kw">true</span>;
+    <span class="kw">end</span>;
+}`,
+    practice:['Write 4 tests for a discount codeunit (valid, zero, negative, max)','Add a ConfirmHandler to test a deletion confirmation','Test that an event fires by using a subscriber in the test codeunit','Test the Install codeunit runs without error','Run all tests using Test Runner and check the result matrix']
+  },
+  { id:'httpclient', label:'HttpClient & JSON',
+    desc:'The primary way BC integrates with external REST APIs — currency feeds, shipping APIs, ERPs.',
+    concepts:['HttpClient sends HTTP requests. Set headers with .DefaultRequestHeaders.','HttpRequestMessage builds the request (method, URL, content).','HttpResponseMessage contains status code and content.','JsonObject.ReadFrom(text) parses a JSON string.','JsonObject.Get(key, token) reads a value into a JsonToken.'],
+    code:`<span class="kw">procedure</span> GetExchangeRate(CurrencyCode: Code[<span class="nu">10</span>]): Decimal
+<span class="kw">var</span>
+    Client: HttpClient;
+    Request: HttpRequestMessage;
+    Response: HttpResponseMessage;
+    JsonObj: JsonObject;
+    Token: JsonToken;
+    RateValue: Decimal;
+    ResponseText: Text;
+<span class="kw">begin</span>
+    Request.SetRequestUri(
+        <span class="ty">StrSubstNo</span>(<span class="st">'https://api.exchangerate.host/latest?base=USD&symbols=%1'</span>,
+            CurrencyCode));
+    Request.Method := <span class="st">'GET'</span>;
+
+    <span class="kw">if not</span> Client.Send(Request, Response) <span class="kw">then</span>
+        <span class="ty">Error</span>(<span class="st">'HTTP request failed.'</span>);
+
+    <span class="kw">if not</span> Response.IsSuccessStatusCode <span class="kw">then</span>
+        <span class="ty">Error</span>(<span class="st">'Server returned %1'</span>, Response.HttpStatusCode);
+
+    Response.Content.ReadAs(ResponseText);
+    JsonObj.ReadFrom(ResponseText);
+
+    <span class="cm">// Navigate JSON: { "rates": { "EUR": 0.92 } }</span>
+    JsonObj.Get(<span class="st">'rates'</span>, Token);
+    Token.AsObject().Get(CurrencyCode, Token);
+    RateValue := Token.AsValue().AsDecimal();
+
+    <span class="kw">exit</span>(RateValue);
+<span class="kw">end</span>;`,
+    practice:['Call a free weather API and store the result in a BC table','Build a codeunit that POSTs a Sales Order JSON to an external system','Handle HTTP 401, 404, and 500 responses gracefully with specific error messages','Parse a nested JSON array (e.g. list of line items)','Schedule the exchange rate call using a Job Queue entry']
+  },
+  { id:'upgrade', label:'Upgrade Codeunits',
+    desc:'Every AppSource app update that changes data structures needs an upgrade codeunit.',
+    concepts:['Install codeunit runs OnInstallAppPerCompany on first install.','Upgrade codeunit runs OnUpgradePerCompany when version increases.','UpgradeTag prevents the same migration from running twice.','Use UpgradeTag.SetUpgradeTag(Tag) after a successful migration.','Always check UpgradeTag.HasUpgradeTag(Tag) before running migration.'],
+    code:`<span class="kw">codeunit</span> <span class="nu">50400</span> <span class="st">"Project Task Upgrade"</span>
+{
+    Subtype = Upgrade;
+
+    <span class="kw">trigger</span> OnUpgradePerCompany()
+    <span class="kw">var</span>
+        UpgradeTag: Codeunit <span class="st">"Upgrade Tag"</span>;
+    <span class="kw">begin</span>
+        <span class="cm">// Only run each migration once</span>
+        <span class="kw">if not</span> UpgradeTag.HasUpgradeTag(GetTaskStatusMigrationTag()) <span class="kw">then</span>
+            MigrateTaskStatusToEnum();
+    <span class="kw">end</span>;
+
+    <span class="kw">local procedure</span> MigrateTaskStatusToEnum()
+    <span class="kw">var</span>
+        TaskRec: Record <span class="st">"Project Task"</span>;
+        UpgradeTag: Codeunit <span class="st">"Upgrade Tag"</span>;
+    <span class="kw">begin</span>
+        <span class="kw">if</span> TaskRec.FindSet(<span class="kw">true</span>) <span class="kw">then</span>
+            <span class="kw">repeat</span>
+                <span class="cm">// Map old integer to new Enum</span>
+                <span class="kw">case</span> TaskRec.OldStatusInt <span class="kw">of</span>
+                    <span class="nu">0</span>: TaskRec.Status := TaskRec.Status::Open;
+                    <span class="nu">1</span>: TaskRec.Status := TaskRec.Status::"In Progress";
+                    <span class="nu">2</span>: TaskRec.Status := TaskRec.Status::Completed;
+                <span class="kw">end</span>;
+                TaskRec.Modify();
+            <span class="kw">until</span> TaskRec.Next() = <span class="nu">0</span>;
+
+        UpgradeTag.SetUpgradeTag(GetTaskStatusMigrationTag());
+    <span class="kw">end</span>;
+
+    <span class="kw">local procedure</span> GetTaskStatusMigrationTag(): Code[<span class="nu">250</span>]
+    <span class="kw">begin</span>
+        <span class="kw">exit</span>(<span class="st">'PRJTASK-STATUS-ENUM-MIGRATION-20240101'</span>);
+    <span class="kw">end</span>;
+}`,
+    practice:['Write an upgrade codeunit that adds default values to a new field in all records','Test what happens when upgrade runs twice (UpgradeTag must block second run)','Migrate data from a renamed table to a new table in an upgrade codeunit','Write an install codeunit that creates seed data for a new company','Simulate a version bump and verify upgrade triggers correctly in sandbox']
+  },
+];
+
+const CHECKLIST = [
+  { group:'M1 — Describe Business Central', items:[
+    'Draw BC 3-tier architecture from memory','Explain extension model vs C/AL customisation','List 3 SaaS-only features in BC','Describe the AppSource publishing flow end-to-end','Understand Base App vs System App distinction'
+  ]},
+  { group:'M2 — Install, Develop & Deploy', items:[
+    'VS Code + AL extension fully configured','launch.json set up and connecting to sandbox','app.json: all fields understood and configured','Set breakpoints and watched variables in debugger','Attached debugger to running service','Publish, sync, install, and uninstall an extension','Fixed at least 3 AppSourceCop rule violations','Multi-language labels implemented with [Label]'
+  ]},
+  { group:'M3 — AL Objects (Critical)', items:[
+    'Built a table with FlowField and secondary key','Built Card and List pages for a custom table','Extended Customer table with custom fields','Extended Customer Card page with FastTab','Built a Report with 2 nested DataItems','Extended a standard report (Sales Invoice)','Built a Processing-Only report for batch updates','Built an XMLport CSV import with validation','Built an XMLport XML export','Published an Integration Event','Subscribed to OnAfterPostSalesDoc','Created Install codeunit with seed data','Created Upgrade codeunit with UpgradeTag','Created PermissionSet with RIMDX model','Created Entitlement object','Built an API page and tested with Postman','Built a Query with SUM aggregation'
+  ]},
+  { group:'M4 — AL Programming', items:[
+    'Used SETRANGE and SETFILTER with wildcards','Implemented TryFunction for safe error handling','Used CALCFIELDS correctly (not in loops)','Built a Profile with page customisation','Added a View to a List page','Implemented Assisted Setup entry'
+  ]},
+  { group:'M5 — Dev Tools & Testing', items:[
+    'Written 4 test functions with LibraryAssert','Used ConfirmHandler in a test','Used Initialize() pattern with boolean guard','Added custom telemetry with LogMessage','Run AL Profiler and identified slow code','Used SetLoadFields to optimise a loop'
+  ]},
+  { group:'M6 — Integration', items:[
+    'Called external REST API with HttpClient','Parsed nested JSON response (JsonObject, JsonToken)','Created API page with correct OData metadata','Tested CRUD operations on API page via Postman','Published a codeunit as SOAP web service','Connected BC data to Power Automate flow'
+  ]},
+];
+
+// ══════════════════════════════════════════════
+// RENDER MODULES
+// ══════════════════════════════════════════════
+function renderModules(){
+  const g = document.getElementById('modGrid');
+  g.innerHTML = MODULES.map(m=>`
+    <div class="mod-card ${m.cls}">
+      <div class="mod-head">
+        <div class="mh-top">
+          <div class="mod-num">${m.num}</div>
+          <div class="mod-pct">${m.pct}</div>
+          <div class="mod-badge">${m.badge}</div>
+        </div>
+        <div class="mod-name">${m.name}</div>
+        <div class="mod-sub">${m.sub}</div>
+      </div>
+      <div class="mod-body">
+        <ul class="mod-topics">
+          ${m.topics.map(t=>`<li class="${t.star?'star':''}">${t.text}${t.star?'<span class="fire-tag" style="background:rgba(192,57,43,.1);color:#c0392b">exam fav</span>':''}</li>`).join('')}
+        </ul>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// RENDER TOPICS TABLE
+// ══════════════════════════════════════════════
+const MODULE_COLORS = {M1:'#c0392b',M2:'#e67e22',M3:'#2980b9',M4:'#27ae60',M5:'#8e44ad',M6:'#16a085'};
+const MODULE_BGS = {M1:'#fdf0ef',M2:'#fef5ec',M3:'#eef5fb',M4:'#edfaf3',M5:'#f5eefa',M6:'#eafaf7'};
+
+function renderTopics(filter){
+  const tb = document.getElementById('topicTbody');
+  const data = filter==='all' ? TOPICS : TOPICS.filter(t=> filter.startsWith('M') ? t.m===filter : t.i===filter || t.d===filter);
+  tb.innerHTML = data.map((t,i)=>`
+    <tr>
+      <td style="color:#aaa;font-size:11px">${i+1}</td>
+      <td><div class="tname">${t.n}</div><div class="twhy">${t.why}</div></td>
+      <td><span class="mod-tag" style="background:${MODULE_BGS[t.m]};color:${MODULE_COLORS[t.m]}">${t.m}</span></td>
+      <td><span class="tbadge ${t.d==='hard'?'dhard':t.d==='medium'?'dmed':'deas'}">${t.d==='hard'?'Hard':t.d==='medium'?'Medium':'Easy'}</span></td>
+      <td><span class="tbadge ${t.i==='high'?'bhi':t.i==='medium'?'bme':'blo'}">${t.i.charAt(0).toUpperCase()+t.i.slice(1)}</span></td>
+      <td class="ttime">${t.t}</td>
+      <td style="font-size:.77rem;color:#7a7f8e;max-width:180px">${t.why}</td>
+    </tr>`).join('');
+}
+
+function buildTopicFilters(){
+  const r = document.getElementById('topicFilters');
+  const filters=[['all','All'],['M1','M1 Describe BC'],['M2','M2 Install'],['M3','M3 AL Objects'],['M4','M4 AL Programming'],['M5','M5 Testing'],['M6','M6 Integration'],['high','High Importance'],['hard','Hard Topics']];
+  r.innerHTML = filters.map((f,i)=>`<button class="fbtn${i===0?' on':''}" onclick="ftopics('${f[0]}',this)">${f[1]}</button>`).join('');
+}
+function ftopics(f,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTopics(f);
+}
+
+// ══════════════════════════════════════════════
+// RENDER WEEK PLAN
+// ══════════════════════════════════════════════
+function renderWeek(wi){
+  const w = WEEKS[wi];
+  const out = document.getElementById('weekOut');
+  let html = `<div class="wk-hero">
+    <div class="wkh-left"><h3>Week ${wi+1} — ${w.title.split('—')[1].trim()}</h3><p>${w.theme}</p></div>
+    <div class="wkh-tags">${w.tags.map(t=>`<span class="wktag">${t}</span>`).join('')}</div>
+  </div>
+  <div class="days-col">`;
+  w.days.forEach(d=>{
+    html += `<div class="dc" id="dc${d.d}">
+      <div class="dc-head" onclick="toggleDC(${d.d})">
+        <div class="dnum">Day ${d.d}</div>
+        <div class="dtitle">${d.title}</div>
+        <div class="dtime">${d.t}</div>
+        <div class="darr">▾</div>
+      </div>
+      <div class="dc-body">
+        <div class="task-rows">
+          ${d.tasks.map(t=>`<div class="tr-row"><div class="tr-icon">${t.i}</div><div class="tr-txt">${t.t}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  out.innerHTML = html;
+}
+function showWeek(i, btn){
+  document.querySelectorAll('.wkbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderWeek(i);
+}
+function toggleDC(id){
+  const el = document.getElementById('dc'+id);
+  el.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════════
+// DEEP DIVES
+// ══════════════════════════════════════════════
+function renderDeepSel(){
+  const sel = document.getElementById('deepSel');
+  sel.innerHTML = DEEP_TOPICS.map((d,i)=>`<button class="dsbtn${i===0?' on':''}" onclick="showDeep('${d.id}',this)">${d.label}</button>`).join('');
+}
+function buildDeepPanels(){
+  const out = document.getElementById('deepOut');
+  out.innerHTML = DEEP_TOPICS.map((d,i)=>`
+    <div class="deep-panel${i===0?' on':''}" id="dp_${d.id}">
+      <div class="dp-top">
+        <h3 style="font-size:1.2rem;font-weight:700">${d.label}</h3>
+      </div>
+      <div class="dp-grid">
+        <div class="dp-card">
+          <div class="dp-card-title">📌 Core Concepts</div>
+          <ul class="dp-list">${d.concepts.map(c=>`<li>${c}</li>`).join('')}</ul>
+        </div>
+        <div class="dp-card">
+          <div class="dp-card-title">🎯 Why It Matters</div>
+          <ul class="dp-list"><li><strong>${d.desc}</strong></li></ul>
+        </div>
+      </div>
+      <div class="code-block"><pre>${d.code}</pre></div>
+      <div class="practice-box">
+        <div class="pb-title">Hands-On Practice Tasks</div>
+        <ul class="pb-list">${d.practice.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>`).join('');
+}
+function showDeep(id, btn){
+  document.querySelectorAll('.dsbtn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.deep-panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('dp_'+id).classList.add('on');
+}
+
+// ══════════════════════════════════════════════
+// CHECKLIST
+// ══════════════════════════════════════════════
+function renderChecklist(){
+  const out = document.getElementById('ckOut');
+  out.innerHTML = CHECKLIST.map((g,gi)=>`
+    <div class="ckg">
+      <div class="ckg-title">${g.group}</div>
+      ${g.items.map((item,ii)=>`
+        <div class="ckitem" id="cki_${gi}_${ii}">
+          <input type="checkbox" id="ck_${gi}_${ii}" onchange="toggleCk(${gi},${ii},this)">
+          <label for="ck_${gi}_${ii}">${item}</label>
+        </div>`).join('')}
+    </div>`).join('');
+  updateProg();
+}
+function toggleCk(gi,ii,cb){
+  const el = document.getElementById(`cki_${gi}_${ii}`);
+  cb.checked ? el.classList.add('done') : el.classList.remove('done');
+  updateProg();
+}
+function updateProg(){
+  const all = document.querySelectorAll('.ckitem input[type=checkbox]').length;
+  const done = document.querySelectorAll('.ckitem input[type=checkbox]:checked').length;
+  const pct = all ? Math.round(done/all*100) : 0;
+  document.getElementById('pctNum').textContent = pct+'%';
+  document.getElementById('pFill').style.width = pct+'%';
+}
+
+// ══════════════════════════════════════════════
+// TAB NAV
+// ══════════════════════════════════════════════
+function show(id, btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+renderModules();
+buildTopicFilters();
+renderTopics('all');
+renderWeek(0);
+renderDeepSel();
+buildDeepPanels();
+renderChecklist();
+</script>
+</body>
+</html>
